@@ -62,8 +62,6 @@ import com.criapix.fm1droid.ui.PrivacySheet
 import com.criapix.fm1droid.ui.SettingsSheet
 import kotlinx.coroutines.launch
 
-object BuildInfo { const val VERSION = "2.0.0" }
-
 class MainActivity : ComponentActivity() {
   private val player: Instrument by viewModels()
   private lateinit var midi: MidiInput

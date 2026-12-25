@@ -12,11 +12,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.criapix.fm1droid.BuildInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -44,7 +44,9 @@ fun HelpSheet(onDismiss: () -> Unit) = TextSheet("Help", HELP, onDismiss)
 
 @Composable
 fun PrivacySheet(onDismiss: () -> Unit) {
-  val assets = LocalContext.current.assets
+  val context = LocalContext.current
+  val assets = context.assets
+  val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
   val licences by produceState(emptyList<Pair<String, String>>()) {
     value = withContext(Dispatchers.IO) {
       runCatching {
@@ -57,7 +59,7 @@ fun PrivacySheet(onDismiss: () -> Unit) {
     "Nothing leaves this device" to "The app has no Internet permission, so Android itself keeps it offline. No accounts, no ads, no tracking.",
     "What it may do" to "Vibrate. That is its only permission: it cannot see your files, camera, microphone, contacts or location. Back up and Restore see only the one file you pick.",
     "What is kept" to "Your settings, in the app's own private storage. They go when you uninstall it, and they are not in cloud backups.",
-    "FM1 Carnatic for Android ${BuildInfo.VERSION}" to "Free software, GPL-3.0-only, with no warranty. The instrument is FM1 Carnatic, built on Felucca (Leo Kuroshita, " +
+    "FM1 Carnatic for Android $version" to "Free software, GPL-3.0-only, with no warranty. The instrument is FM1 Carnatic, built on Felucca (Leo Kuroshita, " +
       "Hügelton Instruments) and the works its licence notes name. The app is based on fm1droid, © criapix, and draws the panel with code of fm1-emu, " +
       "© Joakim Eriksson and contributors, both under the MIT licence. M-VAVE and FM-1 are trademarks of their owners; this app is not affiliated with them.",
   ) + licences, onDismiss)
