@@ -1,0 +1,13 @@
+target/
+build/
+app/src/main/jniLibs/
+.gradle/
+.kotlin/
+local.properties
+.DS_Store
+.idea/
+*.jks
+*.keystore
+*.p12
+*.apk
+.env*
