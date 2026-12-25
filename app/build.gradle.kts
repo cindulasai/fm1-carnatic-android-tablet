@@ -18,8 +18,8 @@ android {
     applicationId = "com.fm1carnatic.nativeapp"
     minSdk = 26
     targetSdk = 35
-    versionCode = 7
-    versionName = "2.0.0"
+    versionCode = 8
+    versionName = "2.0.1"
     ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
   }
 
@@ -96,5 +96,6 @@ val coreAssets = tasks.register<Copy>("coreAssets") {
   from(rootProject.file("core/LICENSING.md")) { into("licenses") }
   from(rootProject.file("LICENSE-fm1droid.txt")) { into("licenses") }
   from(rootProject.file("LICENSE-fm1-emu.txt")) { into("licenses") }
+  from(rootProject.file("LICENSE-rust-libraries.txt")) { into("licenses") }
 }
 tasks.named("preBuild") { dependsOn(cargoNdk, coreAssets) }
