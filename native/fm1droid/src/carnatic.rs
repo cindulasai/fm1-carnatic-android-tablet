@@ -6,7 +6,7 @@ use std::ffi::{c_char, c_int, CStr};
 
 pub const FLASH: usize = 1 << 20;
 /// A backup's size (core/fm1_native.h, FM1_SAVE_SIZE).
-pub const SAVE: usize = 4 + 14 * 4096;
+pub const SAVE: usize = 4 + 56 * 4096;
 
 /// A control of the panel moved, by the FM-1's matrix numbers.
 #[derive(Clone, Copy, Debug)]

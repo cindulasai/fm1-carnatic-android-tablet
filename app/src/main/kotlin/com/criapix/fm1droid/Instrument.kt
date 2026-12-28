@@ -226,7 +226,7 @@ class Instrument(app: Application) : AndroidViewModel(app) {
 
   companion object {
     /** core/fm1_native.h, FM1_SAVE_SIZE */
-    const val BACKUP_BYTES = 4 + 14 * 4096
+    const val BACKUP_BYTES = 4 + 56 * 4096
     private const val FADE_STEPS = 80 // of 100 ms
   }
 }
