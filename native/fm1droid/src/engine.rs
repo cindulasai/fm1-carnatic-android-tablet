@@ -223,7 +223,7 @@ mod tests {
         boot(vec![]).unwrap();
         drain(&mut cons, RATE as usize / 2);
         let label = |i: usize| shared.view.lock().unwrap().labels[i].clone();
-        assert_eq!((label(1).name.as_str(), label(1).options), ("RAGA", 151));
+        assert_eq!((label(1).name.as_str(), label(1).options), ("RAGA", 154));
         assert_eq!([0, 2, 3, 4, 5, 6].map(|i| label(i).name), ["STAGE", "TALA", "KALAM", "GAMAKA", "SRUTI", "LEAD"]);
         assert!(shared.view.lock().unwrap().lcd.iter().any(|&p| p != 0), "the screen stayed black");
         assert!(shared.view.lock().unwrap().caps.iter().any(|c| c.0 == "Sa"), "no Sa on the keys");

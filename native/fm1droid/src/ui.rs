@@ -173,7 +173,7 @@ mod tests {
         let mut pic = |i: &mut Input, leds: &[f32; 41], l: &[Label; 7], caps: &[Cap]| c.draw(&i.shot(), leds, l, caps, &mut out).then(|| out.clone());
         let mut last = pic(&mut input, &DARK, &l, &[]).expect("the first picture");
         assert_eq!(pic(&mut input, &DARK, &l, &[]), None, "drawn for nothing");
-        l[1] = Label { name: "RAGA".into(), value: "MOHANAM".into(), options: 151 };
+        l[1] = Label { name: "RAGA".into(), value: "MOHANAM".into(), options: 154 };
         let mut lit = DARK;
         lit[12] = 1.0;
         let caps = vec![("Sa".to_string(), 1); 27];
