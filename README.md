@@ -2,6 +2,8 @@
 
 The FM-1 Carnatic instrument as an app: 154 ragas, the concert, lessons and phrases, playable by touch. No FM-1, no emulator and no Internet needed.
 
+**[Download the APK](https://github.com/cindulasai/fm1-carnatic-android-tablet/releases/latest)**, open it on the device and allow the install. Or build it yourself, below.
+
 ## Put it on a device
 
 1. On the device: Settings, About, tap *Build number* seven times; then Developer options, *USB debugging* on.
